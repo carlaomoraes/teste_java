@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskController 1.0</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- CSS Global -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- CSS específico da tela -->
+    <link rel="stylesheet" href="css/pages/relatorios.css">
+    <link rel="stylesheet" href="css/pages/funcoes.css">
+</head>
+
+<body>
+<!-- Scripts locais -->
+<script src="js/funcoes.js"></script>
+<script src="js/mensagens.js"></script>
+
+<div class="card shadow-sm mb-3">
+
+    <div class="card-header bg-secondary text-white">
+        <strong>
+            Relatórios Gerenciais - Empreendimento X Sprints
+        </strong>
+    </div>
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+            <!-- EMPREENDIMENTO -->
+            <div class="col-12">
+                <label class="form-label fw-semibold">
+                    Empreendimento *
+                </label>
+
+                <select id="comboEmpreendimento" class="form-select">
+                    <option value="">Todos os empreendimento</option>
+                </select>
+            </div>
+            <div class="mb-4">
+
+                <label class="form-label">
+                    Tipo de Relatório *
+                </label>
+
+                <div class="d-flex align-items-center gap-4">
+
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="radio"
+                               class="form-check-input m-0"
+                               name="tipoRelatorio"
+                               id="sintetico"
+                               value="S"
+                               checked>
+
+                        <label for="sintetico" class="m-0">
+                            Sintético
+                        </label>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <input type="radio"
+                               class="form-check-input m-0"
+                               name="tipoRelatorio"
+                               id="analitico"
+                               value="A">
+
+                        <label for="analitico" class="m-0">
+                            Analítico
+                        </label>
+                    </div>
+
+                </div>
+
+            </div>
+
+        <!-- BOTÕES -->
+        <div class="btn-group mt-3">
+            <button type="button"
+                    class="btn btn-salvar"
+                    onclick="filtrarRelatorio()">
+                Filtrar
+            </button>
+
+            <button type="button"
+                    class="btn btn-listar"
+                    onclick="imprimirSprints()">
+                Imprimir
+            </button>
+
+            <button type="button"
+                    class="btn btn-voltar"
+                    onclick="history.back()">
+                Voltar
+            </button>
+        </div>
+
+    </div>
+
+    <!-- RESULTADO DO RELATÓRIO -->
+    <div id="resultadoRelatorio"
+         class="table-responsive mt-3">
+    </div>
+</div>
+<!-- Bootstrap JS Bundle (OBRIGATÓRIO para o Dropdown funcionar) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+    const API_SPRINT = 'http://localhost:8080/sprints';
+    const API_RELATORIOS = 'http://localhost:8080/relatorios';
+    const API_EMPREENDIMENTO = 'http://localhost:8080/empreendimento';
+
+
+    // ==============================================================
+    // CARREGAR COMBOS
+    // ==============================================================
+    async function carregarEmpreendimento() {
+        const comboEmpreendimento = document.getElementById("comboEmpreendimento");
+        try {
+            const resposta = await fetch(`${API_EMPREENDIMENTO}/montaComboEmpreendimento`);
+            if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+
+            const empreendimentos = await resposta.json();
+            comboEmpreendimento.innerHTML = '<option value="">Selecione...</option>';
+
+            empreendimentos.forEach(e => {
+                const opcao = document.createElement('option');
+                opcao.value = e.idempreendimento;
+                opcao.textContent = e.descempreendimento;
+                comboEmpreendimento.appendChild(opcao);
+            });
+        } catch (error) {
+            mostrarMensagemNaTela("resultadoRelatorio", MSG.erroCarregar("EMPREENDIMENTO"), "error");
+        }
+    }
+
+    // ==============================================================
+    // INICIALIZAÇÃO
+    // ==============================================================
+    document.addEventListener('DOMContentLoaded', () => {
+        carregarEmpreendimento();
+    });
+
+
+
+    function filtrarRelatorio() {
+        // Chame aqui o endpoint que monta o relatório em #resultadoRelatorio
+        filtrarSprints();
+    }
+
+    function obterSprintsSelecionadas() {
+        return Array.from(
+            document.querySelectorAll(".sprint-check:checked")
+        ).map(item => Number(item.value));
+    }
+
+    function imprimirSprints() {
+        const ids = obterSprintsSelecionadas();
+
+        if (ids.length === 0) {
+            alert("Selecione pelo menos uma Sprint.");
+            return;
+        }
+
+        const params = new URLSearchParams();
+
+        ids.forEach(id => params.append("idSprint", id));
+
+        const url = `${API_RELATORIOS}/sprints/id/pdf?${params.toString()}`;
+
+        console.log("URL do relatório:", url);
+
+        window.open(url, "_blank");
+    }
+
+    async function filtrarSprints() {
+        const tipoRelatorio = document.querySelector(
+            'input[name="tipoRelatorio"]:checked'
+        ).value;
+
+        let linha;
+        let tabela
+
+        const params = new URLSearchParams();
+
+        const idEmpreendimento = document.getElementById("comboEmpreendimento").value;
+
+        if (idEmpreendimento) {
+            params.append("idEmpreendimento", idEmpreendimento);
+        }
+
+        if (tipoRelatorio === "S") {
+            linha = `${API_RELATORIOS}/consolidado/empreendimento`+ (params.size > 0 ? `?${params}` : "");
+        } else if (tipoRelatorio === "D") {
+            linha = `${API_RELATORIOS}/detalhado/empreendimento`+ (params.size > 0 ? `?${params}` : "");
+        }
+
+        const response = await fetch(linha);
+
+        if (!response.ok) {
+            throw new Error("Erro ao consultar Sprints.");
+        }
+
+        const dados = await response.json();
+
+        try {
+            if (tipoRelatorio === "S") {
+                tabela = `<table class="table" border="1" width="100%" cellspacing="0" cellpadding="10">
+                          <thead> <tr style="cursor:pointer;">
+                                <th>ID</th>
+                                <th>Empreendimento</th>
+                                <th>Quantidede de épicos</th>
+                                <th>Quantidede de estórias</th>
+                                <th>Quantidade de tarefas</th>
+                                <th>Total de horas estimadas</th>
+                                <th>Total de horas realizadas</th>
+                                <th>Saldo</th>
+                        </tr>
+                    </thead>
+                    <tbody>`;
+            }
+            dados.forEach(relatorio => {
+                tabela += `<tr style="cursor:pointer;">
+                        <td>${relatorio.idempreendimento}</td>
+                        <td>${relatorio.descempreendimento || ''}</td>
+                        <td>${relatorio.contepico}</td>
+                        <td>${relatorio.contestoria}</td>
+                        <td>${relatorio.conttarefa}</td>
+                        <td>${relatorio.contTarefas}</td>
+                        <td align="right">${relatorio.totalHorasEstimadas60}</td>
+                        <td align="right">${relatorio.totalHorasRealizadas60}</td>
+                        <td align="right">${relatorio.saldo60}</td>
+                  </tr>
+                `;
+            });
+            tabela += `</tbody></table>`;
+            document.getElementById('resultadoRelatorio').innerHTML = tabela;
+        } catch (error) {
+            mostrarMensagemNaTela("resultadoRelatorio", MSG.erroCarregar("SPRINT"), "error");
+        }
+    }
+
+</script>
+</body>
+</html>
