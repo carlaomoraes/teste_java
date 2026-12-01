@@ -1,6 +1,7 @@
 package br.com.taskcontroller.Respository;
 
 import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDTO;
+import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDetalhadoDTO;
 import br.com.taskcontroller.DTO.Relatorios.RelatorioHorasTarefaDTO;
 import br.com.taskcontroller.Modelo.Sprint;
 import org.springframework.data.jpa.repository.Query;
@@ -204,5 +205,45 @@ ORDER BY s.idsprint
         emp.descempreendimento
 """)
     List<RelatorioEmpreendimentoDTO> gerarRelatorioPorEmpreendimento(@Param("idEmpreendimento") Long idEmpreendimento);
+//----------
+    @Query("""
+    SELECT new br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDetalhadoDTO(
+        emp.idempreendimento,
+        emp.descempreendimento,
+        ep.idepico,
+        ep.nome,
+        e.idestoria,
+        e.descestoria,
+        t.idtarefa,
+        t.desctarefa,
+        c.nome,
+        r.nome,
+        COALESCE(t.horas_estimadas, 0),
+        COALESCE(t.horas_realizadas, 0),
+        "",
+        "",
+        COALESCE(CAST(t.horas_estimadas AS Long), 0) - COALESCE(CAST(t.horas_realizadas AS Long), 0),
+        ""
+    )
+    FROM Empreendimento emp
+    JOIN Epico ep ON ep.empreendimento.idempreendimento = emp.idempreendimento
+    JOIN Estoria e ON e.epico.idepico = ep.idepico
+    JOIN Tarefa t ON t.estoria.idestoria = e.idestoria
+    LEFT JOIN t.responsavel r
+    LEFT JOIN t.criador c
+    WHERE (:idEmpreendimento IS NULL OR emp.idempreendimento = :idEmpreendimento)
+    ORDER BY
+        emp.idempreendimento,
+        emp.descempreendimento,
+        ep.idepico,
+        ep.nome,
+        e.idestoria,
+        e.descestoria,
+        t.idtarefa,
+        t.desctarefa,
+        c.nome,
+        r.nome
+""")
+    List<RelatorioEmpreendimentoDetalhadoDTO> gerarRelatorioPorEmpreendimentoDetalhado(@Param("idEmpreendimento") Long idEmpreendimento);
 
 }

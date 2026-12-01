@@ -1,8 +1,9 @@
 package br.com.taskcontroller.Controller;
 
 import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDTO;
-import br.com.taskcontroller.DTO.Relatorios.RelatorioHorasConsolidadoDTO;
+import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDetalhadoDTO;
 import br.com.taskcontroller.DTO.Relatorios.RelatorioHorasTarefaDTO;
+import br.com.taskcontroller.DTO.Relatorios.RelatorioTotalHorasDTO;
 import org.springframework.http.MediaType;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
@@ -100,12 +101,16 @@ public class RelatoriosController {
     }
 
     @GetMapping("/consolidado/id")
-    public ResponseEntity<RelatorioHorasConsolidadoDTO> relatorioHorasConsolidado(
+    public ResponseEntity<RelatorioTotalHorasDTO> relatorioHorasConsolidado(
             @RequestParam List<Long> idSprint) {
         return ResponseEntity.ok(service.gerarRelatorioHorasConsolidado(idSprint));
     }
     @GetMapping("/consolidado/empreendimento")
     public ResponseEntity<List<RelatorioEmpreendimentoDTO>>relatorioPorEmpreendimento(@RequestParam(required = false) Long idEmpreendimento) {
         return ResponseEntity.ok(service.gerarRelatorioPorEmpreendimento(idEmpreendimento));
+    }
+    @GetMapping("/detalhado/empreendimento")
+    public ResponseEntity<List<RelatorioEmpreendimentoDetalhadoDTO>>gerarRelatorioPorEmpreendimentoDetalhado(@RequestParam(required = false) Long idEmpreendimento) {
+        return ResponseEntity.ok(service.gerarRelatorioPorEmpreendimentoDetalhado(idEmpreendimento));
     }
 }

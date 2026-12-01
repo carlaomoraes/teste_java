@@ -35,4 +35,7 @@ public class RelatorioTotalHorasDTO {
     public RelatorioTotalHorasDTO() {
 
     }
+
+    public RelatorioTotalHorasDTO(RelatorioTotalHorasDTO relatorioTotalHorasDTO) {
+    }
 }

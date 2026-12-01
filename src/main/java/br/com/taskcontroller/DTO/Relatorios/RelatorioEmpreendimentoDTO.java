@@ -1,7 +1,5 @@
 package br.com.taskcontroller.DTO.Relatorios;
 
-import java.math.BigDecimal;
-
 public record RelatorioEmpreendimentoDTO(
         Long idempreendimento,
         String descempreendimento,

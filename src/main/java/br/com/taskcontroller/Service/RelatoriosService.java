@@ -305,9 +305,9 @@ public class RelatoriosService {
                 .toList();
     }
 
-    public RelatorioHorasConsolidadoDTO gerarRelatorioHorasConsolidado(
+    public RelatorioTotalHorasDTO gerarRelatorioHorasConsolidado(
             List<Long> idSprint) {
-        return new RelatorioHorasConsolidadoDTO(totalizarHoras(gerarRelatorioHorasDetalhado(idSprint)));
+        return new RelatorioTotalHorasDTO(totalizarHoras(gerarRelatorioHorasDetalhado(idSprint)));
     }
 
     public List<RelatorioEmpreendimentoDTO> gerarRelatorioPorEmpreendimento(Long idEmpreendimento){
@@ -324,6 +324,35 @@ public class RelatoriosService {
                             r.contepico(),
                             r.contestoria(),
                             r.conttarefa(),
+                            r.totalHorasEstimadas(),
+                            r.totalHorasRealizadas(),
+                            resolveTempo.transformarToSexagesimal(r.totalHorasEstimadas()),
+                            resolveTempo.transformarToSexagesimal(r.totalHorasRealizadas()),
+                            r.Saldo(),
+                            resolveTempo.transformarToSexagesimal(r.totalHorasEstimadas() - r.totalHorasRealizadas())
+                    );
+                })
+                .toList();
+    }
+
+    public List<RelatorioEmpreendimentoDetalhadoDTO> gerarRelatorioPorEmpreendimentoDetalhado(Long idEmpreendimento){
+        ResolveTempo resolveTempo = new ResolveTempo();
+
+        List<RelatorioEmpreendimentoDetalhadoDTO> relatorios = repository.gerarRelatorioPorEmpreendimentoDetalhado(idEmpreendimento);
+
+        return relatorios.stream()
+                .map(r -> {
+                    return new RelatorioEmpreendimentoDetalhadoDTO(
+                            r.idempreendimento(),
+                            r.descempreendimento(),
+                            r.idepico(),
+                            r.nomeepico(),
+                            r.idestoria(),
+                            r.descestoria(),
+                            r.idtarefa(),
+                            r.desctarefa(),
+                            r.criador(),
+                            r.responsavel(),
                             r.totalHorasEstimadas(),
                             r.totalHorasRealizadas(),
                             resolveTempo.transformarToSexagesimal(r.totalHorasEstimadas()),
