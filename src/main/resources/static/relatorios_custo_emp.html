@@ -82,23 +82,9 @@
 
         <!-- BOTÕES -->
         <div class="btn-group mt-3">
-            <button type="button"
-                    class="btn btn-salvar"
-                    onclick="filtrarRelatorio()">
-                Filtrar
-            </button>
-
-            <button type="button"
-                    class="btn btn-listar"
-                    onclick="imprimirSprints()">
-                Imprimir
-            </button>
-
-            <button type="button"
-                    class="btn btn-voltar"
-                    onclick="history.back()">
-                Voltar
-            </button>
+            <button type="button" class="btn btn-salvar" onclick="filtrarRelatorio()">Filtrar</button>
+            <button type="button" class="btn btn-listar"  onclick="imprimirEmpreendimento()">Imprimir </button>
+            <button type="button" class="btn btn-voltar"  onclick="history.back()">Voltar</button>
         </div>
 
     </div>
@@ -113,10 +99,8 @@
 
 
 <script>
-    const API_SPRINT = 'http://localhost:8080/sprints';
     const API_RELATORIOS = 'http://localhost:8080/relatorios';
     const API_EMPREENDIMENTO = 'http://localhost:8080/empreendimento';
-
 
     // ==============================================================
     // CARREGAR COMBOS
@@ -155,25 +139,20 @@
         filtrarSprints();
     }
 
-    function obterSprintsSelecionadas() {
-        return Array.from(
-            document.querySelectorAll(".sprint-check:checked")
-        ).map(item => Number(item.value));
-    }
-
-    function imprimirSprints() {
-        const ids = obterSprintsSelecionadas();
-
-        if (ids.length === 0) {
-            alert("Selecione pelo menos uma Sprint.");
-            return;
-        }
-
+    function imprimirEmpreendimento() {
+        const tipoRelatorio = document.querySelector('input[name="tipoRelatorio"]:checked').value;
+        var url;
         const params = new URLSearchParams();
+        const idEmpreendimento = document.getElementById("comboEmpreendimento").value;
 
-        ids.forEach(id => params.append("idSprint", id));
-
-        const url = `${API_RELATORIOS}/sprints/id/pdf?${params.toString()}`;
+        if (idEmpreendimento) {
+            params.append("idEmpreendimento", idEmpreendimento);
+        }
+        if (tipoRelatorio === "S") {
+            url = `${API_RELATORIOS}/empreendimento/consolidado/pdf` + (params.size > 0 ? `?${params}` : "");
+        } else {
+            url = `${API_RELATORIOS}/empreendimento/detalhado/pdf` + (params.size > 0 ? `?${params}` : "");
+        }
 
         console.log("URL do relatório:", url);
 

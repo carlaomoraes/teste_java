@@ -64,7 +64,7 @@ public class RelatoriosController {
         List<RelatorioSprintDTO> sprints =
                 service.relatorioSprintPorPeriodo(data_inicio, data_fim);
 
-        byte[] pdf = relatorioSprintPDFService.gerarPDF(sprints);
+        byte[] pdf = relatorioSprintPDFService.gerarPDF_Sprint(sprints);
 
         return ResponseEntity.ok()
                 .header(
@@ -84,7 +84,7 @@ public class RelatoriosController {
         List<RelatorioSprintDTO> sprints =
                 service.relatorioSprintPorID(idSprint);
 
-        byte[] pdf = relatorioSprintPDFService.gerarPDF(sprints);
+        byte[] pdf = relatorioSprintPDFService.gerarPDF_Sprint(sprints);
 
         return ResponseEntity.ok()
                 .header(
@@ -94,6 +94,7 @@ public class RelatoriosController {
                 .contentType(MediaType.APPLICATION_PDF)
                 .body(pdf);
     }
+    //-----------
     @GetMapping("/detalhado/id")
     public ResponseEntity<List<RelatorioHorasTarefaDTO>> relatorioHorasDetalhado(
             @RequestParam List<Long> idSprint) {
@@ -112,5 +113,38 @@ public class RelatoriosController {
     @GetMapping("/detalhado/empreendimento")
     public ResponseEntity<List<RelatorioEmpreendimentoDetalhadoDTO>>gerarRelatorioPorEmpreendimentoDetalhado(@RequestParam(required = false) Long idEmpreendimento) {
         return ResponseEntity.ok(service.gerarRelatorioPorEmpreendimentoDetalhado(idEmpreendimento));
+    }
+
+    @GetMapping(value = "/empreendimento/consolidado/pdf",produces = MediaType.APPLICATION_PDF_VALUE)
+    public ResponseEntity<byte[]> gerarPDFConsolidado(@RequestParam(required = false) Long idEmpreendimento) {
+
+        List<RelatorioEmpreendimentoDTO> empreendimento =
+                service.gerarRelatorioPorEmpreendimento(idEmpreendimento);
+
+        byte[] pdf = relatorioSprintPDFService.gerarPDF_Empreendimento(empreendimento, null);
+
+        return ResponseEntity.ok()
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=relatorio_empreendimento_consolidado.pdf"
+                )
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdf);
+    }
+    @GetMapping(value = "/empreendimento/detalhado/pdf",produces = MediaType.APPLICATION_PDF_VALUE)
+    public ResponseEntity<byte[]> gerarPDFDetalhado(@RequestParam(required = false) Long idEmpreendimento) {
+
+        List<RelatorioEmpreendimentoDetalhadoDTO> empreendimento =
+                service.gerarRelatorioPorEmpreendimentoDetalhado(idEmpreendimento);
+
+        byte[] pdf = relatorioSprintPDFService.gerarPDF_Empreendimento(null, empreendimento);
+
+        return ResponseEntity.ok()
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        "inline; filename=relatorio_empreendimento_detalhado.pdf"
+                )
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdf);
     }
 }
