@@ -363,4 +363,26 @@ public class RelatoriosService {
                 })
                 .toList();
     }
+    public List<RelatorioCustoSprintDTO> gerarRelatorioCustoPorEmpreendimento(Long idEmpreendimento){
+        ResolveTempo resolveTempo = new ResolveTempo();
+
+        List<RelatorioCustoSprintDTO> relatorios = repository.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento);
+
+
+        return relatorios.stream()
+                .map(r -> {
+                    return new RelatorioCustoSprintDTO(
+                            r.getId(),
+                            r.getDescricao(),
+                            r.getTotalHorasEstimadas(),
+                            r.getTotalHorasRealizadas(),
+                            r.getSaldo(),
+                            r.getCustoHorasEstimadas(),
+                            r.getCustoHorasRealizadas(),
+                            r.getCusto()
+                            );
+                })
+                .toList();
+    }
+
 }

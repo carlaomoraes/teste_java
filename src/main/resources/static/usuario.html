@@ -203,7 +203,7 @@
             document.getElementById('senha').value = usuario.senha;
             document.getElementById('alterasenha').checked = usuario.alterasenha;
             document.getElementById('ativo').checked = usuario.ativo;
-            document.getElementById('comboPapel').value = usuario.idpapel;
+            document.getElementById('comboPapel').value = usuario.idPapel;
             mostrarMensagemNaTela("resultado", "Usuário selecionado: " +  usuario.nome, "success");
             await listarAusencias();
         } catch (error) {

@@ -42,6 +42,8 @@ public class Tarefa {
     @ManyToOne
     @JoinColumn(name="idtipo_tarefa")
     private TipoTarefa tipotarefa;
+    @Column(precision = 12, scale = 2)
+    private BigDecimal valorhora_estimado;
 
     public Long getIdtarefa() {
         return idtarefa;
@@ -145,5 +147,13 @@ public class Tarefa {
 
     public void setTipotarefa(TipoTarefa tipotarefa) {
         this.tipotarefa = tipotarefa;
+    }
+
+    public BigDecimal getValorhora_estimado() {
+        return valorhora_estimado;
+    }
+
+    public void setValorhora_estimado(BigDecimal valorhora_estimado) {
+        this.valorhora_estimado = valorhora_estimado;
     }
 }

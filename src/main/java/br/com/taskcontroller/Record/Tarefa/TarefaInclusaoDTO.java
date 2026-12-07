@@ -17,6 +17,7 @@ public record TarefaInclusaoDTO(
      LocalDate data_fim_prevista,
      LocalDate data_conclusao,
      Long  idtipotarefa,
-     Long idusuario
+     Long idusuario,
+     BigDecimal valorhora_estimado
 ) {
 }

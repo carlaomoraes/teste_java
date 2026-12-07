@@ -20,7 +20,8 @@ public interface TempoGastoRepository extends JpaRepository<TempoGasto, Long> {
         tg.usuario.idusuario,
         u.nome,
         tg.data_execucao,
-        tg.hora_execucao
+        tg.hora_execucao,
+        tg.valorhora
     )
     FROM TempoGasto tg
     JOIN tg.tarefa t

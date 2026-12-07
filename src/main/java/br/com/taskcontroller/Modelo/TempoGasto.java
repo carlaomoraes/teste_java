@@ -1,5 +1,7 @@
 package br.com.taskcontroller.Modelo;
 import jakarta.persistence.*;
+
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -28,6 +30,9 @@ public class TempoGasto {
     private LocalTime hora_execucao;
 
     private String resumo;
+
+    @Column(precision = 12, scale = 2)
+    private BigDecimal valorhora;
 
     public Long getIdtempo_gasto() {
         return idtempo_gasto;
@@ -75,5 +80,13 @@ public class TempoGasto {
 
     public void setResumo(String resumo) {
         this.resumo = resumo;
+    }
+
+    public BigDecimal getValorhora() {
+        return valorhora;
+    }
+
+    public void setValorhora(BigDecimal valorhora) {
+        this.valorhora = valorhora;
     }
 }

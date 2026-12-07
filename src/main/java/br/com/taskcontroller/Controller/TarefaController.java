@@ -73,6 +73,7 @@ public class TarefaController {
     @PostMapping("/salvar")
     public ResponseEntity<Tarefa> salvar_tarefa(@NonNull @RequestBody TarefaInclusaoDTO dto) {
         Tarefa tarefa;
+
         if(dto.idtarefa() == null) {
             tarefa = TarefaMapper.toEntity(dto);
         } else {

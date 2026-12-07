@@ -29,6 +29,7 @@ public class TarefaMapper {
         t.setData_fim_prevista(dto.data_fim_prevista());
         t.setData_conclusao(dto.data_conclusao());
         t.setData_inicio(dto.data_inicio());
+        t.setValorhora_estimado(dto.valorhora_estimado());
         return t;
     }
 
@@ -47,7 +48,7 @@ public class TarefaMapper {
         dto.setData_fim_prevista(t.getData_fim_prevista());
         dto.setData_conclusao(t.getData_conclusao());
         dto.setData_inicio(t.getData_inicio());
-
+        dto.setValorhora_estimado(t.getValorhora_estimado());
         return dto;
     }
 }

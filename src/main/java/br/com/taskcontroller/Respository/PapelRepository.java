@@ -6,6 +6,7 @@ import br.com.taskcontroller.Record.Papel.PapelListagemDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface PapelRepository extends JpaRepository<Papel, Long> {
@@ -52,7 +53,14 @@ public interface PapelRepository extends JpaRepository<Papel, Long> {
         end as desctipopapel
     )
     FROM Papel p
-   WHERE p.idpapel = :ipdapel
-    """)
+   WHERE p.idpapel = :ipdapel""")
     PapelListagemDTO buscaPapel(Long ipdapel);
+
+    @Query("""
+    SELECT COALESCE(p.valorhora, 1)
+    FROM Papel p
+   WHERE p.idpapel = :ipdapel
+      """)
+    BigDecimal buscaValorHora(Long ipdapel);
+
 }

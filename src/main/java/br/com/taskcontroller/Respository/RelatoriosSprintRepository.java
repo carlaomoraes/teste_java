@@ -1,8 +1,6 @@
 package br.com.taskcontroller.Respository;
 
-import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDTO;
-import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDetalhadoDTO;
-import br.com.taskcontroller.DTO.Relatorios.RelatorioHorasTarefaDTO;
+import br.com.taskcontroller.DTO.Relatorios.*;
 import br.com.taskcontroller.Modelo.Sprint;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -245,5 +243,25 @@ ORDER BY s.idsprint
         r.nome
 """)
     List<RelatorioEmpreendimentoDetalhadoDTO> gerarRelatorioPorEmpreendimentoDetalhado(@Param("idEmpreendimento") Long idEmpreendimento);
+
+    @Query("""
+    SELECT new br.com.taskcontroller.DTO.Relatorios.RelatorioCustoSprintDTO(
+                  sp.idsprint,
+                  sp.descsprint,
+                  SUM(t.horas_estimadas) AS horas_estimadas,
+                  SUM(t.horas_realizadas) AS horas_realizadas,
+                  SUM(CAST(t.horas_estimadas AS Long) - CAST(t.horas_realizadas AS LONG)) AS saldo,
+                  ROUND(SUM(t.horas_estimadas * t.valorhora_estimado / 3600), 2) AS custo_estimado,
+                  ROUND(SUM(t.horas_realizadas * t.valorhora_estimado / 3600), 2) AS custo_realizado,
+                  ROUND(SUM(t.horas_estimadas * t.valorhora_estimado / 3600), 2) - ROUND(SUM(t.horas_realizadas * t.valorhora_estimado / 3600), 2) AS CUSTO
+                  )
+              FROM Sprint sp
+             JOIN SprintEstoria se ON se.sprint.idsprint = sp.idsprint
+              JOIN Estoria e ON e.idestoria = se.estoria.idestoria
+              JOIN Tarefa t ON t.estoria.idestoria = e.idestoria
+              WHERE (:idEmpreendimento IS NULL OR sp.empreendimento.idempreendimento = :idEmpreendimento)
+           GROUP BY sp.idsprint, sp.descsprint
+""")
+    List<RelatorioCustoSprintDTO> gerarRelatorioCustoPorEmpreendimento(@Param("idEmpreendimento") Long idEmpreendimento);
 
 }

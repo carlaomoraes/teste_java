@@ -1,9 +1,6 @@
 package br.com.taskcontroller.Controller;
 
-import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDTO;
-import br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoDetalhadoDTO;
-import br.com.taskcontroller.DTO.Relatorios.RelatorioHorasTarefaDTO;
-import br.com.taskcontroller.DTO.Relatorios.RelatorioTotalHorasDTO;
+import br.com.taskcontroller.DTO.Relatorios.*;
 import org.springframework.http.MediaType;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
@@ -147,4 +144,9 @@ public class RelatoriosController {
                 .contentType(MediaType.APPLICATION_PDF)
                 .body(pdf);
     }
+    @GetMapping("/custo/empreendimento")
+    public ResponseEntity<List<RelatorioCustoSprintDTO>>gerarRelatorioCustoPorEmpreendimento(@RequestParam(required = false) Long idEmpreendimento) {
+        return ResponseEntity.ok(service.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento));
+    }
+
 }

@@ -7,6 +7,7 @@ import br.com.taskcontroller.Respository.PapelRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -44,6 +45,10 @@ public class PapelService {
 
     public List<PapelComboDTO> montaComboPapel() {
         return repository.montaComboPapel();
+    }
+
+    public BigDecimal buscaValorHora(Long idPapel) {
+        return repository.buscaValorHora(idPapel);
     }
 
 }

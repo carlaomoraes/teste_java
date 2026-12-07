@@ -4,6 +4,7 @@ import br.com.taskcontroller.Modelo.Estoria;
 import br.com.taskcontroller.Modelo.TipoTarefa;
 import br.com.taskcontroller.Modelo.Usuario;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class TarefaRequestDTO {
@@ -19,6 +20,7 @@ public class TarefaRequestDTO {
     private LocalDate data_inicio;
     private LocalDate data_fim_prevista;
     private LocalDate data_conclusao;
+    private BigDecimal valorhora_estimado;
 
     public Long getIdtarefa() {
         return idtarefa;
@@ -116,4 +118,11 @@ public class TarefaRequestDTO {
         this.data_conclusao = data_conclusao;
     }
 
+    public BigDecimal getValorhora_estimado() {
+        return valorhora_estimado;
+    }
+
+    public void setValorhora_estimado(BigDecimal valorhora_estimado) {
+        this.valorhora_estimado = valorhora_estimado;
+    }
 }

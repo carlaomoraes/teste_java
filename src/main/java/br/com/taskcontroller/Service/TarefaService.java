@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -41,6 +42,9 @@ public class TarefaService {
     private UsuarioService usuarioService;
 
     @Autowired
+    private PapelService papelService;
+
+    @Autowired
     private StatusTransicaoService  statusTransicaoService;
 
     @Autowired
@@ -49,10 +53,15 @@ public class TarefaService {
 
     @Transactional
     public Tarefa salvar(Tarefa tarefa) {
+        Usuario usuario = usuarioService.buscarPorId(tarefa.getResponsavel().getIdusuario());
+        ResolveTempo resolveTempo = new ResolveTempo();
+        // Preservar valor/hora histórico
+        BigDecimal valorHora = papelService.buscaValorHora(usuario.getPapel().getIdpapel());
+        BigDecimal horasrealizadas = BigDecimal.valueOf(tarefa.getHoras_realizadas());
+        tarefa.setValorhora_estimado(valorHora.multiply(horasrealizadas));
+
         return repository.save(tarefa);
     }
-
-
 
     public List<TarefaConsultaDTO> listar(Long idEstoria) {
         return repository.buscarTarefaPorEstoria(idEstoria);

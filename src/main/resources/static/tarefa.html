@@ -516,6 +516,7 @@
                 document.getElementById('comboStatusTA').value = tarefa.idstatus;
                 document.getElementById('comboCriadorTA').value = tarefa.idcriador;
                 document.getElementById('comboResponsavelTA').value = tarefa.idresponsavel;
+                document.getElementById('comboTipoTarefa').value = tarefa.idtipotarefa;
 
                 // MONTA O COMBO PARA PROXIMO STATUS
                 configuracao.idtarefa = tarefa.idtarefa;
@@ -537,7 +538,7 @@
             });
             const texto = await response.text();
             mostrarMensagemNaTela("resultadoapontamento",MSG.excluido("APONTAMENTO"), "success");
-            await listarApontamentos(configuracao.idtarefa);
+        //    await listarApontamentos(configuracao.idtarefa);
         } catch (error) {
             mostrarMensagemNaTela("resultadoapontamento",MSG.erroExcluir("APONTAMENTO"), "error");
         }

@@ -4,11 +4,27 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Relatorios sinteticos - DTO, REPOSITORY e SERVICE">
+    <list default="true" id="a0dad436-ba0f-496f-9dbe-baea63249fd2" name="Changes" comment="Relatorios com totalização - OK">
+      <change afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/DTO/Relatorios/RelatorioCustoSprintDTO.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/RelatoriosController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/RelatoriosController.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatorioSprintPDFService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatorioSprintPDFService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/static/relatorios_custo_emp.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/relatorios_custo_emp.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/TarefaController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/TarefaController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/DTO/Tarefa/TarefaRequestDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/DTO/Tarefa/TarefaRequestDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/DTO/Tarefa/TarefaResponseDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/DTO/Tarefa/TarefaResponseDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Mapper/TarefaMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Mapper/TarefaMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Modelo/Tarefa.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Modelo/Tarefa.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Modelo/TempoGasto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Modelo/TempoGasto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Tarefa/TarefaInclusaoDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/Tarefa/TarefaInclusaoDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/TempoGasto/TempoGastoDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Record/TempoGasto/TempoGastoDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/PapelRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/PapelRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/RelatoriosSprintRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/RelatoriosSprintRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/TempoGastoRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Respository/TempoGastoRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/PapelService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/PapelService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatoriosService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatoriosService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/TarefaService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/TarefaService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/TempoGastoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/TempoGastoService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/tarefa.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/tarefa.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/static/usuario.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/static/usuario.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -77,61 +93,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.000008785160047" />
-      <entry key="S5" value="1.0094951071745424" />
-      <entry key="S10" value="1.0974428405504597" />
-      <entry key="S30" value="1.4601682443049422" />
-      <entry key="S60" value="1.67835858667432" />
-      <entry key="M2" value="1.8249149902572037" />
-      <entry key="M5" value="2.0359822972631507" />
-      <entry key="M10" value="2.7379187045641693" />
-      <entry key="M15" value="3.6919692522108325" />
-      <entry key="M30" value="7.230897085535642" />
-      <entry key="H1" value="16.87919059223809" />
-      <entry key="H2" value="39.78508172421682" />
-      <entry key="H4" value="88.06385342711171" />
-      <entry key="D1" value="491.23512686936" />
-      <entry key="W1" value="2073.653455215576" />
+      <entry key="MS100" value="2.2652032022537992E-5" />
+      <entry key="MS500" value="0.1177666388990388" />
+      <entry key="S2" value="0.60887583647538" />
+      <entry key="S5" value="1.1133581131889296" />
+      <entry key="S10" value="1.7740764538944174" />
+      <entry key="S30" value="2.9135935783083036" />
+      <entry key="S60" value="3.494440284217113" />
+      <entry key="M2" value="4.470338623746599" />
+      <entry key="M5" value="7.5234983248903" />
+      <entry key="M10" value="11.92876845879905" />
+      <entry key="M15" value="16.381360135454393" />
+      <entry key="M30" value="31.562105101676604" />
+      <entry key="H1" value="58.702953293678014" />
+      <entry key="H2" value="90.96081225438702" />
+      <entry key="H4" value="118.67510779092481" />
+      <entry key="D1" value="184.1128616332918" />
+      <entry key="W1" value="1564.670417470097" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="4.352848989517091E-84" />
-      <entry key="MS500" value="2.1269402576819184E-17" />
-      <entry key="S2" value="7.021066987305723E-5" />
-      <entry key="S5" value="0.02707168033941658" />
-      <entry key="S10" value="0.22121749044233183" />
-      <entry key="S30" value="0.9482237514222674" />
-      <entry key="S60" value="1.3749334897401717" />
-      <entry key="M2" value="1.6576259729209084" />
-      <entry key="M5" value="1.8680862133321599" />
-      <entry key="M10" value="2.0881478129589373" />
-      <entry key="M15" value="2.475510668930427" />
-      <entry key="M30" value="6.3168298224530846" />
-      <entry key="H1" value="21.313488751576617" />
-      <entry key="H2" value="47.809887841744974" />
-      <entry key="H4" value="82.52336206970652" />
-      <entry key="D1" value="316.5976602274653" />
-      <entry key="W1" value="1192.8143023165355" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0001142133594216" />
+      <entry key="S2" value="1.1096081461357323" />
+      <entry key="S5" value="1.534592745593837" />
+      <entry key="S10" value="1.997323759985497" />
+      <entry key="S30" value="2.573739189335028" />
+      <entry key="S60" value="2.8350553480701697" />
+      <entry key="M2" value="3.396422760133609" />
+      <entry key="M5" value="5.259231231216969" />
+      <entry key="M10" value="7.461480163297791" />
+      <entry key="M15" value="9.085897393680694" />
+      <entry key="M30" value="14.285582172025498" />
+      <entry key="H1" value="24.756372433391007" />
+      <entry key="H2" value="38.76130973467553" />
+      <entry key="H4" value="52.52542607933905" />
+      <entry key="D1" value="95.00785905892472" />
+      <entry key="W1" value="905.5920058192146" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.735155830102213E-13" />
-      <entry key="MS500" value="0.002804579122311399" />
-      <entry key="S2" value="0.2301749460544584" />
-      <entry key="S5" value="0.5858125891639447" />
-      <entry key="S10" value="1.0355353829066305" />
-      <entry key="S30" value="2.272582732742935" />
-      <entry key="S60" value="2.9744461406939355" />
-      <entry key="M2" value="3.4395694514286754" />
-      <entry key="M5" value="3.8855318282746016" />
-      <entry key="M10" value="4.814033698573302" />
-      <entry key="M15" value="6.156012955850358" />
-      <entry key="M30" value="13.5327397073249" />
-      <entry key="H1" value="38.17112826820949" />
-      <entry key="H2" value="87.57189388269558" />
-      <entry key="H4" value="170.56676647257513" />
-      <entry key="D1" value="807.8177755643018" />
-      <entry key="W1" value="3266.4593681886736" />
+      <entry key="MS100" value="2.6061631400540443E-5" />
+      <entry key="MS500" value="0.1544316040175776" />
+      <entry key="S2" value="1.0643297124706308" />
+      <entry key="S5" value="2.1066278188466456" />
+      <entry key="S10" value="3.297431679247597" />
+      <entry key="S30" value="5.208021247201569" />
+      <entry key="S60" value="6.160996438820058" />
+      <entry key="M2" value="7.764334790613429" />
+      <entry key="M5" value="12.722114013337155" />
+      <entry key="M10" value="19.348251239337674" />
+      <entry key="M15" value="25.43208346774301" />
+      <entry key="M30" value="45.81288184544549" />
+      <entry key="H1" value="83.42180404340834" />
+      <entry key="H2" value="129.6904528373631" />
+      <entry key="H4" value="171.17903274519614" />
+      <entry key="D1" value="279.11486772324764" />
+      <entry key="W1" value="2470.2558824323246" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -450,14 +466,6 @@
       <workItem from="1782153515768" duration="921000" />
       <workItem from="1782154908664" duration="43037000" />
       <workItem from="1782394785478" duration="38663000" />
-    </task>
-    <task id="LOCAL-00221" summary="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Status das tarefas">
-      <option name="closed" value="true" />
-      <created>1790869090922</created>
-      <option name="number" value="00221" />
-      <option name="presentableId" value="LOCAL-00221" />
-      <option name="project" value="LOCAL" />
-      <updated>1790869090923</updated>
     </task>
     <task id="LOCAL-00222" summary="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Status das tarefas / cores">
       <option name="closed" value="true" />
@@ -843,7 +851,15 @@
       <option name="project" value="LOCAL" />
       <updated>1795719261553</updated>
     </task>
-    <option name="localTasksCounter" value="270" />
+    <task id="LOCAL-00270" summary="Relatorios com totalização - OK">
+      <option name="closed" value="true" />
+      <created>1796241268047</created>
+      <option name="number" value="00270" />
+      <option name="presentableId" value="LOCAL-00270" />
+      <option name="project" value="LOCAL" />
+      <updated>1796241268048</updated>
+    </task>
+    <option name="localTasksCounter" value="271" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -897,7 +913,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Status das tarefas" />
     <MESSAGE value="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Status das tarefas / cores" />
     <MESSAGE value="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Criador e responsavel" />
     <MESSAGE value="Quadro kanbam - ESTÓRIAS/TAREFAS -&gt; Mover entre status" />
@@ -922,7 +937,8 @@
     <MESSAGE value="Desenvolvendo os relatórios gerenciais - 3 prontos." />
     <MESSAGE value="Relatórios concluídos" />
     <MESSAGE value="Relatorios sinteticos - DTO, REPOSITORY e SERVICE" />
-    <option name="LAST_COMMIT_MESSAGE" value="Relatorios sinteticos - DTO, REPOSITORY e SERVICE" />
+    <MESSAGE value="Relatorios com totalização - OK" />
+    <option name="LAST_COMMIT_MESSAGE" value="Relatorios com totalização - OK" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -958,24 +974,9 @@
           <option name="timeStamp" value="135" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/TempoGastoService.java</url>
-          <line>32</line>
-          <option name="timeStamp" value="151" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/TarefaController.java</url>
-          <line>75</line>
+          <line>76</line>
           <option name="timeStamp" value="153" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/TarefaController.java</url>
-          <line>137</line>
-          <option name="timeStamp" value="155" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/TarefaService.java</url>
-          <line>125</line>
-          <option name="timeStamp" value="156" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
           <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Controller/EstoriaController.java</url>
@@ -1023,24 +1024,9 @@
           <option name="timeStamp" value="190" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatorioSprintPDFService.java</url>
-          <line>104</line>
-          <option name="timeStamp" value="191" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatorioSprintPDFService.java</url>
-          <line>93</line>
-          <option name="timeStamp" value="192" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatorioSprintPDFService.java</url>
-          <line>233</line>
-          <option name="timeStamp" value="194" />
-        </line-breakpoint>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/RelatorioSprintPDFService.java</url>
-          <line>183</line>
-          <option name="timeStamp" value="195" />
+          <url>file://$PROJECT_DIR$/src/main/java/br/com/taskcontroller/Service/TempoGastoService.java</url>
+          <line>81</line>
+          <option name="timeStamp" value="196" />
         </line-breakpoint>
         <line-breakpoint enabled="true" type="java-method">
           <url>file://$PROJECT_DIR$/src/main/java/br/com/taskboard/demo/DTO/EquipeUsuarioDTO.java</url>

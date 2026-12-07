@@ -4,7 +4,9 @@ import br.com.taskcontroller.Modelo.Estoria;
 import br.com.taskcontroller.Modelo.StatusEntidades;
 import br.com.taskcontroller.Modelo.TipoTarefa;
 import br.com.taskcontroller.Modelo.Usuario;
+import jakarta.persistence.Column;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 public class TarefaResponseDTO {
@@ -21,6 +23,8 @@ public class TarefaResponseDTO {
     private LocalDate data_fim_prevista;
     private LocalDate data_conclusao;
     private TipoTarefa tipoTarefa;
+    @Column(precision = 12, scale = 2)
+    private BigDecimal valorhora_estimado;
 
     public Long getIdtarefa() {
         return idtarefa;
@@ -124,5 +128,13 @@ public class TarefaResponseDTO {
 
     public void setTipoTarefa(TipoTarefa tipoTarefa) {
         this.tipoTarefa = tipoTarefa;
+    }
+
+    public BigDecimal getValorhora_estimado() {
+        return valorhora_estimado;
+    }
+
+    public void setValorhora_estimado(BigDecimal valorhora_estimado) {
+        this.valorhora_estimado = valorhora_estimado;
     }
 }
