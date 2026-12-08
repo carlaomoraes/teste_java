@@ -8,6 +8,7 @@ import br.com.taskcontroller.Record.Sprint.SprintListagemDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
 import br.com.taskcontroller.Record.Relatorios.RelatorioSprintDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.time.LocalDate;
 
@@ -244,24 +245,32 @@ ORDER BY s.idsprint
 """)
     List<RelatorioEmpreendimentoDetalhadoDTO> gerarRelatorioPorEmpreendimentoDetalhado(@Param("idEmpreendimento") Long idEmpreendimento);
 
-    @Query("""
+@Query("""
     SELECT new br.com.taskcontroller.DTO.Relatorios.RelatorioCustoSprintDTO(
-                  sp.idsprint,
-                  sp.descsprint,
-                  SUM(t.horas_estimadas) AS horas_estimadas,
-                  SUM(t.horas_realizadas) AS horas_realizadas,
-                  SUM(CAST(t.horas_estimadas AS Long) - CAST(t.horas_realizadas AS LONG)) AS saldo,
-                  ROUND(SUM(t.horas_estimadas * t.valorhora_estimado / 3600), 2) AS custo_estimado,
-                  ROUND(SUM(t.horas_realizadas * t.valorhora_estimado / 3600), 2) AS custo_realizado,
-                  ROUND(SUM(t.horas_estimadas * t.valorhora_estimado / 3600), 2) - ROUND(SUM(t.horas_realizadas * t.valorhora_estimado / 3600), 2) AS CUSTO
-                  )
-              FROM Sprint sp
-             JOIN SprintEstoria se ON se.sprint.idsprint = sp.idsprint
-              JOIN Estoria e ON e.idestoria = se.estoria.idestoria
-              JOIN Tarefa t ON t.estoria.idestoria = e.idestoria
-              WHERE (:idEmpreendimento IS NULL OR sp.empreendimento.idempreendimento = :idEmpreendimento)
-           GROUP BY sp.idsprint, sp.descsprint
-""")
-    List<RelatorioCustoSprintDTO> gerarRelatorioCustoPorEmpreendimento(@Param("idEmpreendimento") Long idEmpreendimento);
+        emp.idempreendimento,
+        emp.descempreendimento,
+        sp.idsprint,
+        sp.descsprint,
+        t.idtarefa,
+        sum(t.horas_estimadas) AS horas_estimadas,
+        sum(t.horas_realizadas) AS horas_realizadas,
+        "",
+        ""/*,
+        ROUND((t.horas_estimadas * t.valorhora_estimado) / 3600.0,2),
+        COALESCE(ROUND(SUM(CAST(FUNCTION('TIME_TO_SEC', tg.hora_execucao) AS Long) * tg.valorhora) / 3600.0, 2), 0),
+        sum(t.valorhora_estimado / 3600),
+        sum(tg.valorhora)*/
+    )
+    FROM Sprint sp
+    JOIN SprintEstoria se ON se.sprint.idsprint = sp.idsprint
+    JOIN Estoria e ON e.idestoria = se.estoria.idestoria
+    JOIN Tarefa t ON t.estoria.idestoria = e.idestoria
+    JOIN Empreendimento emp ON emp.idempreendimento = sp.empreendimento.idempreendimento
+    LEFT JOIN TempoGasto tg ON tg.tarefa.idtarefa = t.idtarefa
+    WHERE (:idEmpreendimento IS NULL OR sp.empreendimento.idempreendimento = :idEmpreendimento)
+    GROUP BY emp.idempreendimento, emp.descempreendimento, sp.idsprint, sp.descsprint, t.idtarefa
+    """)
+List<RelatorioCustoSprintDTO> calcularCustoRealizado(@Param("idEmpreendimento") Long idEmpreendimento
+);
 
 }

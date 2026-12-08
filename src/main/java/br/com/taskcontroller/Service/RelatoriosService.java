@@ -365,21 +365,23 @@ public class RelatoriosService {
     }
     public List<RelatorioCustoSprintDTO> gerarRelatorioCustoPorEmpreendimento(Long idEmpreendimento){
         ResolveTempo resolveTempo = new ResolveTempo();
-
-        List<RelatorioCustoSprintDTO> relatorios = repository.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento);
-
-
+        List<RelatorioCustoSprintDTO> relatorios = repository.calcularCustoRealizado(idEmpreendimento);
         return relatorios.stream()
                 .map(r -> {
                     return new RelatorioCustoSprintDTO(
-                            r.getId(),
-                            r.getDescricao(),
-                            r.getTotalHorasEstimadas(),
-                            r.getTotalHorasRealizadas(),
-                            r.getSaldo(),
-                            r.getCustoHorasEstimadas(),
-                            r.getCustoHorasRealizadas(),
-                            r.getCusto()
+                           r.getIdEmpreendimento(),
+                           r.getDescempreendimento(),
+                           r.getIdSprint(),
+                           r.getDescSprint(),
+                           r.getIdtarefa(),
+                           r.getTotalHorasEstimadas(),
+                           r.getTotalHorasRealizadas(),
+                            resolveTempo.transformarToSexagesimal(r.getTotalHorasEstimadas()),
+                            resolveTempo.transformarToSexagesimal(r.getTotalHorasRealizadas())/*,
+                            r.getCustoEstimado(),
+                           r.getCustoRealizado(),
+                           r.getValorEstimado(),
+                           r.getValorRealizado()*/
                             );
                 })
                 .toList();

@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import br.com.taskcontroller.Service.RelatorioSprintPDFService;
 import br.com.taskcontroller.Record.Relatorios.RelatorioSprintDTO;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -145,8 +146,10 @@ public class RelatoriosController {
                 .body(pdf);
     }
     @GetMapping("/custo/empreendimento")
-    public ResponseEntity<List<RelatorioCustoSprintDTO>>gerarRelatorioCustoPorEmpreendimento(@RequestParam(required = false) Long idEmpreendimento) {
-        return ResponseEntity.ok(service.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento));
+    public List<RelatorioCustoSprintDTO> gerarRelatorioCustoPorEmpreendimento(@RequestParam(required = false) Long idEmpreendimento) {
+        idEmpreendimento = 8L;
+        return service.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento);
+                //ResponseEntity.ok(service.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento));
     }
 
 }
