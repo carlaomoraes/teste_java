@@ -54,11 +54,10 @@ public class TarefaService {
     @Transactional
     public Tarefa salvar(Tarefa tarefa) {
         Usuario usuario = usuarioService.buscarPorId(tarefa.getResponsavel().getIdusuario());
-        ResolveTempo resolveTempo = new ResolveTempo();
-        // Preservar valor/hora histórico
+
         BigDecimal valorHora = papelService.buscaValorHora(usuario.getPapel().getIdpapel());
-        BigDecimal horasrealizadas = BigDecimal.valueOf(tarefa.getHoras_realizadas());
-        tarefa.setValorhora_estimado(valorHora.multiply(horasrealizadas));
+
+        tarefa.setValorhora_estimado(valorHora);
 
         return repository.save(tarefa);
     }
@@ -68,6 +67,12 @@ public class TarefaService {
     }
 
     public Tarefa atualizar(Tarefa tarefa) {
+        Usuario usuario = usuarioService.buscarPorId(tarefa.getResponsavel().getIdusuario());
+
+        BigDecimal valorHora = papelService.buscaValorHora(usuario.getPapel().getIdpapel());
+
+        tarefa.setValorhora_estimado(valorHora);
+
         return repository.save(tarefa);
     }
 

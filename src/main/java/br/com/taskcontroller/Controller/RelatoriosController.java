@@ -146,10 +146,8 @@ public class RelatoriosController {
                 .body(pdf);
     }
     @GetMapping("/custo/empreendimento")
-    public List<RelatorioCustoSprintDTO> gerarRelatorioCustoPorEmpreendimento(@RequestParam(required = false) Long idEmpreendimento) {
-        idEmpreendimento = 8L;
+    public List<RelatorioCustoSprintDTO> gerarRelatorioCustoPorEmpreendimento(@RequestParam(required = false) Long idEmpreendimento) {;
         return service.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento);
-                //ResponseEntity.ok(service.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento));
     }
 
 }

@@ -66,6 +66,7 @@
                         </label>
                     </div>
 
+
                     <div class="d-flex align-items-center gap-2">
                         <input type="radio"
                                class="form-check-input m-0"
@@ -76,6 +77,41 @@
                         <label for="analitico" class="m-0">
                             Analítico
                         </label>
+                    </div>
+                </div>
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        Informações financeiras
+                    </label>
+
+                    <div class="d-flex align-items-center gap-4">
+
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="radio"
+                                   class="form-check-input m-0"
+                                   name="tipoCusto"
+                                   id="semCusto"
+                                   value="N"
+                                   checked>
+
+                            <label for="semCusto" class="m-0">
+                                Sem custos
+                            </label>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="radio"
+                                   class="form-check-input m-0"
+                                   name="tipoCusto"
+                                   id="comCusto"
+                                   value="S">
+
+                            <label for="comCusto" class="m-0">
+                                Com custos
+                            </label>
+                        </div>
+
                     </div>
                 </div>
             </div>
@@ -93,6 +129,7 @@
     <div id="resultadoRelatorio"
          class="table-responsive mt-3">
     </div>
+</div>
 </div>
 <!-- Bootstrap JS Bundle (OBRIGATÓRIO para o Dropdown funcionar) -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
@@ -131,7 +168,27 @@
     document.addEventListener('DOMContentLoaded', () => {
         carregarEmpreendimento();
     });
+    function transformarToSexagesimal(segundos) {
 
+        const sinal = segundos < 0 ? "-" : "";
+
+        segundos = Math.abs(segundos);
+
+        const h = Math.floor(segundos / 3600);
+        const m = Math.floor((segundos % 3600) / 60);
+        const s = segundos % 60;
+
+        return sinal +
+            String(h).padStart(2, "0") + ":" +
+            String(m).padStart(2, "0") + ":" +
+            String(s).padStart(2, "0");
+    }
+    function formatarMoeda(valor) {
+        return Number(valor ?? 0).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    }
 
 
     function filtrarRelatorio() {
@@ -163,6 +220,10 @@
     async function filtrarSprints() {
         const tipoRelatorio = document.querySelector(
             'input[name="tipoRelatorio"]:checked'
+        ).value;
+
+        const tipoCusto = document.querySelector(
+            'input[name="tipoCusto"]:checked'
         ).value;
 
         let linha;
@@ -254,6 +315,7 @@
                                 <th>Horas estimadas</th>
                                 <th>Horas realizadas</th>
                                 <th>Saldo</th>
+
                         </tr>
                     </thead>
                     <tbody>`;
@@ -263,7 +325,6 @@
                 let totalHorasEstimadas = 0;
                 let totalHorasRealizadas = 0;
                 let totalSaldo = 0;
-
                 dados.forEach(relatorio => {
                     totalEpicos += relatorio.contepico;
                     totalEstorias += relatorio.contestoria;
@@ -287,8 +348,7 @@
                         <td align="right">${relatorio.totalHorasEstimadas60}</td>
                         <td align="right">${relatorio.totalHorasRealizadas60}</td>
                         <td class="text-end ${relatorio.Saldo < 0 ? 'text-danger fw-bold' : relatorio.Saldo > 0 ? 'text-success fw-bold' :  'text-secondary'}"> ${relatorio.Saldo60}</td>
-                  </tr>
-                `;
+                    </tr>`;
                 });
                 tabela += `<tr class="table-secondary fw-bold">`;
                 tabela += `<td colspan="2">TOTAL GERAL</td>`;
@@ -302,7 +362,8 @@
                 tabela += `<td>&nbsp;</td>`;
                 tabela += `<td class="text-end"> ${transformarToSexagesimal(totalHorasEstimadas)}</td>`;
                 tabela += `<td class="text-end"> ${transformarToSexagesimal(totalHorasRealizadas)}</td>`;
-                tabela += `<td class="text-end ${totalSaldo < 0 ? 'text-danger' :totalSaldo > 0 ? 'text-success' : ''}">${transformarToSexagesimal(totalSaldo)}</td></tr>`;
+                tabela += `<td class="text-end ${totalSaldo < 0 ? 'text-danger' :totalSaldo > 0 ? 'text-success' : ''}">${transformarToSexagesimal(totalSaldo)}</td>`;
+                tabela += `</tr>`;
                 tabela += `</tbody></table>`;
 
             }
@@ -310,21 +371,6 @@
         } catch (error) {
             mostrarMensagemNaTela("resultadoRelatorio", MSG.erroCarregar("SPRINT"), "error");
         }
-    }
-    function transformarToSexagesimal(segundos) {
-
-        const sinal = segundos < 0 ? "-" : "";
-
-        segundos = Math.abs(segundos);
-
-        const h = Math.floor(segundos / 3600);
-        const m = Math.floor((segundos % 3600) / 60);
-        const s = segundos % 60;
-
-        return sinal +
-            String(h).padStart(2, "0") + ":" +
-            String(m).padStart(2, "0") + ":" +
-            String(s).padStart(2, "0");
     }
 
 </script>

@@ -66,9 +66,32 @@ function formatarDataHora(data) {
     return `${dia}/${mes}/${ano} ${horaParte.substring(0, 8)}`;
 }
 
+function formatarMoeda(valor) {
+    return Number(valor ?? 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+    });
+}
+
 function converterMaiusculo(campo) {
     campo.value = campo.value.toUpperCase();
 }
+function transformarToSexagesimal(segundos) {
+
+    const sinal = segundos < 0 ? "-" : "";
+
+    segundos = Math.abs(segundos);
+
+    const h = Math.floor(segundos / 3600);
+    const m = Math.floor((segundos % 3600) / 60);
+    const s = segundos % 60;
+
+    return sinal +
+        String(h).padStart(2, "0") + ":" +
+        String(m).padStart(2, "0") + ":" +
+        String(s).padStart(2, "0");
+}
+
 function obterIconeTipo(tipo) {
     switch (tipo) {
         case "BUG":

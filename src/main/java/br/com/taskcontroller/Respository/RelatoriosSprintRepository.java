@@ -245,21 +245,40 @@ ORDER BY s.idsprint
 """)
     List<RelatorioEmpreendimentoDetalhadoDTO> gerarRelatorioPorEmpreendimentoDetalhado(@Param("idEmpreendimento") Long idEmpreendimento);
 
-@Query("""
+    @Query("""
     SELECT new br.com.taskcontroller.DTO.Relatorios.RelatorioCustoSprintDTO(
         emp.idempreendimento,
         emp.descempreendimento,
         sp.idsprint,
         sp.descsprint,
         t.idtarefa,
-        sum(t.horas_estimadas) AS horas_estimadas,
-        sum(t.horas_realizadas) AS horas_realizadas,
-        "",
-        ""/*,
-        ROUND((t.horas_estimadas * t.valorhora_estimado) / 3600.0,2),
-        COALESCE(ROUND(SUM(CAST(FUNCTION('TIME_TO_SEC', tg.hora_execucao) AS Long) * tg.valorhora) / 3600.0, 2), 0),
-        sum(t.valorhora_estimado / 3600),
-        sum(tg.valorhora)*/
+
+        CAST(t.horas_estimadas AS Long),
+        CAST(t.horas_realizadas AS Long),
+
+        '',
+        '',
+
+        CAST(
+            ROUND(
+                (t.horas_estimadas * COALESCE(t.valorhora_estimado, 0))
+                / 3600.0, 2
+            ) AS BigDecimal
+        ),
+
+        CAST(
+            COALESCE(
+                ROUND(
+                    SUM(
+                        CAST(FUNCTION('TIME_TO_SEC', tg.hora_execucao) AS Long)
+                        * tg.valorhora
+                    ) / 3600.0, 2
+                ), 0
+            ) AS BigDecimal
+        ),
+
+        COALESCE(t.valorhora_estimado, 0),
+        COALESCE(SUM(tg.valorhora), 0)
     )
     FROM Sprint sp
     JOIN SprintEstoria se ON se.sprint.idsprint = sp.idsprint
@@ -267,10 +286,24 @@ ORDER BY s.idsprint
     JOIN Tarefa t ON t.estoria.idestoria = e.idestoria
     JOIN Empreendimento emp ON emp.idempreendimento = sp.empreendimento.idempreendimento
     LEFT JOIN TempoGasto tg ON tg.tarefa.idtarefa = t.idtarefa
-    WHERE (:idEmpreendimento IS NULL OR sp.empreendimento.idempreendimento = :idEmpreendimento)
-    GROUP BY emp.idempreendimento, emp.descempreendimento, sp.idsprint, sp.descsprint, t.idtarefa
+
+    WHERE (:idEmpreendimento IS NULL
+        OR emp.idempreendimento = :idEmpreendimento)
+
+    GROUP BY
+        emp.idempreendimento,
+        emp.descempreendimento,
+        sp.idsprint,
+        sp.descsprint,
+        t.idtarefa,
+        t.horas_estimadas,
+        t.horas_realizadas,
+        t.valorhora_estimado
+
+    ORDER BY emp.idempreendimento, sp.idsprint, t.idtarefa
     """)
-List<RelatorioCustoSprintDTO> calcularCustoRealizado(@Param("idEmpreendimento") Long idEmpreendimento
-);
+    List<RelatorioCustoSprintDTO> calcularCustoRealizado(
+            @Param("idEmpreendimento") Long idEmpreendimento
+    );
 
 }

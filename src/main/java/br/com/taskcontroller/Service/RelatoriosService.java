@@ -376,12 +376,12 @@ public class RelatoriosService {
                            r.getIdtarefa(),
                            r.getTotalHorasEstimadas(),
                            r.getTotalHorasRealizadas(),
-                            resolveTempo.transformarToSexagesimal(r.getTotalHorasEstimadas()),
-                            resolveTempo.transformarToSexagesimal(r.getTotalHorasRealizadas())/*,
-                            r.getCustoEstimado(),
+                           resolveTempo.transformarToSexagesimal(r.getTotalHorasEstimadas()),
+                           resolveTempo.transformarToSexagesimal(r.getTotalHorasRealizadas()),
+                           r.getCustoEstimado(),
                            r.getCustoRealizado(),
-                           r.getValorEstimado(),
-                           r.getValorRealizado()*/
+                           r.getValorHoraEstimado(),
+                           r.getValorHoraMedioRealizado()
                             );
                 })
                 .toList();

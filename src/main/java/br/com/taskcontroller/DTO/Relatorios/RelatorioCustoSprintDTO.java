@@ -16,20 +16,19 @@ public class RelatorioCustoSprintDTO {
     private String totalHorasEstimadas60;
     private String totalHorasRealizadas60;
 
-//    private BigDecimal custoEstimado;
-//    private BigDecimal custoRealizado;
-//
-//    private BigDecimal valorEstimado;
-//    private BigDecimal valorRealizado;
+    private BigDecimal custoEstimado;
+    private BigDecimal custoRealizado;
 
+    private BigDecimal valorHoraEstimado;
+    private BigDecimal valorHoraMedioRealizado;
 
 
     public RelatorioCustoSprintDTO(Long idEmpreendimento, String descempreendimento,
                                    Long idSprint, String descSprint,  Long idtarefa,
                                    Long totalHorasEstimadas, Long totalHorasRealizadas,
-                                   String totalHorasEstimadas60,String totalHorasRealizadas60/*,
+                                   String totalHorasEstimadas60,String totalHorasRealizadas60,
                                    BigDecimal custoEstimado,BigDecimal custoRealizado,
-                                   BigDecimal valorEstimado,BigDecimal valorRealizado*/) {
+                                   BigDecimal valorHoraEstimado,BigDecimal valorHoraMedioRealizado) {
         this.idEmpreendimento = idEmpreendimento;
         this.descempreendimento = descempreendimento;
         this.idSprint = idSprint;
@@ -39,10 +38,10 @@ public class RelatorioCustoSprintDTO {
         this.totalHorasRealizadas = totalHorasRealizadas;
         this.totalHorasEstimadas60 = totalHorasEstimadas60;
         this.totalHorasRealizadas60 = totalHorasRealizadas60;
-//        this.custoEstimado = custoEstimado;
-//        this.custoRealizado = custoRealizado;
-//        this.valorEstimado = valorEstimado;
-//        this.valorRealizado = valorRealizado;
+        this.custoEstimado = custoEstimado;
+        this.custoRealizado = custoRealizado;
+        this.valorHoraEstimado = valorHoraEstimado;
+        this.valorHoraMedioRealizado = valorHoraMedioRealizado;
     }
 
     public RelatorioCustoSprintDTO() {
