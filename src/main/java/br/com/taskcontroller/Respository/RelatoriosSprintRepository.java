@@ -276,7 +276,6 @@ ORDER BY s.idsprint
                 ), 0
             ) AS BigDecimal
         ),
-
         COALESCE(t.valorhora_estimado, 0),
         COALESCE(SUM(tg.valorhora), 0)
     )

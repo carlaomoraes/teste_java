@@ -8,8 +8,8 @@ import java.math.BigDecimal;
 public class RelatorioCustoSprintDTO {
     private Long idEmpreendimento;
     private String descempreendimento;
-    private Long idSprint;
-    private String descSprint;
+    private Long idsprint;
+    private String descsprint;
     private Long idtarefa;
     private Long totalHorasEstimadas;
     private Long totalHorasRealizadas;
@@ -24,15 +24,15 @@ public class RelatorioCustoSprintDTO {
 
 
     public RelatorioCustoSprintDTO(Long idEmpreendimento, String descempreendimento,
-                                   Long idSprint, String descSprint,  Long idtarefa,
+                                   Long idsprint, String descsprint,  Long idtarefa,
                                    Long totalHorasEstimadas, Long totalHorasRealizadas,
                                    String totalHorasEstimadas60,String totalHorasRealizadas60,
                                    BigDecimal custoEstimado,BigDecimal custoRealizado,
                                    BigDecimal valorHoraEstimado,BigDecimal valorHoraMedioRealizado) {
         this.idEmpreendimento = idEmpreendimento;
         this.descempreendimento = descempreendimento;
-        this.idSprint = idSprint;
-        this.descSprint = descSprint;
+        this.idsprint = idsprint;
+        this.descsprint = descsprint;
         this.idtarefa = idtarefa;
         this.totalHorasEstimadas = totalHorasEstimadas;
         this.totalHorasRealizadas = totalHorasRealizadas;

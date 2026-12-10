@@ -371,8 +371,8 @@ public class RelatoriosService {
                     return new RelatorioCustoSprintDTO(
                            r.getIdEmpreendimento(),
                            r.getDescempreendimento(),
-                           r.getIdSprint(),
-                           r.getDescSprint(),
+                           r.getIdsprint(),
+                           r.getDescsprint(),
                            r.getIdtarefa(),
                            r.getTotalHorasEstimadas(),
                            r.getTotalHorasRealizadas(),

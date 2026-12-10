@@ -145,7 +145,7 @@ public class RelatoriosController {
                 .contentType(MediaType.APPLICATION_PDF)
                 .body(pdf);
     }
-    @GetMapping("/custo/empreendimento")
+    @GetMapping("/custo/consolidado/empreendimento")
     public List<RelatorioCustoSprintDTO> gerarRelatorioCustoPorEmpreendimento(@RequestParam(required = false) Long idEmpreendimento) {;
         return service.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento);
     }
