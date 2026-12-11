@@ -304,5 +304,111 @@ ORDER BY s.idsprint
     List<RelatorioCustoSprintDTO> calcularCustoRealizado(
             @Param("idEmpreendimento") Long idEmpreendimento
     );
+    @Query("""
+    SELECT new br.com.taskcontroller.DTO.Relatorios.RelatorioEmpreendimentoCustoDetalhadoDTO(
+        emp.idempreendimento,
+        emp.descempreendimento,
+        ep.idepico,
+        ep.nome,
+        e.idestoria,
+        e.descestoria,
+        t.idtarefa,
+        t.desctarefa,
+        c.nome,
+        r.nome,
 
+        CAST(COALESCE(t.horas_estimadas, 0) AS Long),
+        CAST(COALESCE(t.horas_realizadas, 0) AS Long),
+
+        '',
+        '',
+
+        CAST(
+            COALESCE(t.horas_estimadas, 0) -
+            COALESCE(t.horas_realizadas, 0)
+            AS Long
+        ),
+
+        '',
+
+        CAST(
+            ROUND(
+                (COALESCE(t.horas_estimadas, 0) *
+                 COALESCE(t.valorhora_estimado, 0)) / 3600.0,
+                2
+            ) AS BigDecimal
+        ),
+
+        CAST(
+            COALESCE(
+                ROUND(
+                    SUM(
+                        CAST(FUNCTION('TIME_TO_SEC',
+                            tg.hora_execucao) AS Long)
+                        * tg.valorhora
+                    ) / 3600.0,
+                    2
+                ), 0
+            ) AS BigDecimal
+        ),
+
+        COALESCE(t.valorhora_estimado, 0),
+
+        CAST(
+            COALESCE(
+                ROUND(
+                    SUM(
+                        CAST(FUNCTION('TIME_TO_SEC',
+                            tg.hora_execucao) AS Long)
+                        * tg.valorhora
+                    )
+                    /
+                    NULLIF(
+                        SUM(
+                            CAST(FUNCTION('TIME_TO_SEC',
+                                tg.hora_execucao) AS Long)
+                        ), 0
+                    ),
+                    2
+                ), 0
+            ) AS BigDecimal
+        )
+    )
+
+    FROM Tarefa t
+    JOIN t.estoria e
+    JOIN e.epico ep
+    JOIN ep.empreendimento emp
+
+    LEFT JOIN t.criador c
+    LEFT JOIN t.responsavel r
+    LEFT JOIN TempoGasto tg
+        ON tg.tarefa.idtarefa = t.idtarefa
+
+    WHERE (:idEmpreendimento IS NULL
+        OR emp.idempreendimento = :idEmpreendimento)
+
+    GROUP BY
+        emp.idempreendimento,
+        emp.descempreendimento,
+        ep.idepico,
+        ep.nome,
+        e.idestoria,
+        e.descestoria,
+        t.idtarefa,
+        t.desctarefa,
+        c.nome,
+        r.nome,
+        t.horas_estimadas,
+        t.horas_realizadas,
+        t.valorhora_estimado
+
+    ORDER BY
+        emp.idempreendimento,
+        ep.idepico,
+        e.idestoria,
+        t.idtarefa
+""")
+    List<RelatorioEmpreendimentoCustoDetalhadoDTO>  gerarRelatorioCustoDetalhado(@Param("idEmpreendimento") Long idEmpreendimento
+    );
 }

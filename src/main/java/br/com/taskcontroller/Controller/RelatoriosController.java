@@ -149,5 +149,9 @@ public class RelatoriosController {
     public List<RelatorioCustoSprintDTO> gerarRelatorioCustoPorEmpreendimento(@RequestParam(required = false) Long idEmpreendimento) {;
         return service.gerarRelatorioCustoPorEmpreendimento(idEmpreendimento);
     }
+    @GetMapping("/custo/detalhado/empreendimento")
+    public List<RelatorioEmpreendimentoCustoDetalhadoDTO> gerarRelatorioCustoPorEmpreendimentoDetalhado(@RequestParam(required = false) Long idEmpreendimento) {;
+        return service.gerarRelatorioCustoPorEmpreendimentoDetalhado(idEmpreendimento);
+    }
 
 }
